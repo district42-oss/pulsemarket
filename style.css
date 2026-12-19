@@ -91,3 +91,7 @@ footer a{margin-right:18px}
   .btn.alt{margin:10px 0 0}
 }
 @media (prefers-reduced-motion:reduce){.pulse .live{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.status .wrap,.fbar .wrap{scrollbar-width:none}
+.status .wrap::-webkit-scrollbar,.fbar .wrap::-webkit-scrollbar{display:none}
+.th{white-space:nowrap}
+@media (max-width:520px){.th{font-size:.68rem;gap:6px;padding:10px 12px}.th .ill{padding:2px 6px}}

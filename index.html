@@ -1,26 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PulseMarket AI Terminal — Real-Time Day Trader Assistant</title>
-<meta name="description" content="Never miss a market-moving catalyst again. Gemini AI scans, summarizes, and scores breaking news across your watchlist in real time.">
-<style>
-body{font-family:Arial,sans-serif;background:#0b1220;color:#fff;text-align:center;padding:40px 20px}
-a.btn{display:inline-block;background:#22c55e;color:#000;font-weight:bold;padding:15px 30px;border-radius:10px;text-decoration:none;margin-top:20px}
-.card{background:#111c33;padding:20px;border-radius:12px;max-width:600px;margin:20px auto;text-align:left}
-small{color:#9ca3af}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseMarket AI Terminal – Real-Time Day Trader Assistant</title>
+<meta name="description" content="Never miss a market-moving catalyst. PulseMarket AI Terminal scans breaking news, summarizes it with AI, scores its impact from 1 to 10 and alerts you in real time. Built for day traders.">
+<link rel="canonical" href="https://district42-oss.github.io/pulsemarket/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A0D10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PulseMarket AI Terminal">
+<meta property="og:title" content="PulseMarket AI Terminal – Real-Time Day Trader Assistant">
+<meta property="og:description" content="AI catalyst scoring from 1 to 10, TradingView charts, macro calendar and instant alerts for day traders.">
+<meta property="og:url" content="https://district42-oss.github.io/pulsemarket/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PulseMarket AI Terminal">
+<meta name="twitter:description" content="AI catalyst scoring from 1 to 10, TradingView charts, macro calendar and instant alerts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0D10'/%3E%3Cpath d='M4 22l6-5 5 3 7-9 6 4' fill='none' stroke='%23FFB000' stroke-width='2'/%3E%3Cpath d='M17 5l-6 12h5l-2 9 8-13h-5z' fill='%233DDC84'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PulseMarket AI Terminal","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Real-time day trader assistant: AI summaries, bullish/bearish sentiment and 1-10 impact scoring of breaking news, with TradingView charts, a macro calendar and alerts.","url":"https://district42-oss.github.io/pulsemarket/"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is PulseMarket AI Terminal?","acceptedAnswer":{"@type":"Answer","text":"PulseMarket AI Terminal is a web-based assistant for day traders. It scans breaking news across your watchlist, summarizes it with AI, labels the sentiment as bullish or bearish and scores the impact from 1 to 10."}},
+{"@type":"Question","name":"How do the alerts work?","acceptedAnswer":{"@type":"Answer","text":"High-impact news triggers visual and audio alerts in the terminal. When a score reaches 7 out of 10 or more, alerts can also be sent to Discord or Telegram."}},
+{"@type":"Question","name":"Which events does the macro calendar cover?","acceptedAnswer":{"@type":"Answer","text":"Major macro events such as FOMC, CPI and NFP, shown next to intraday TradingView charts so you can follow the price reaction."}},
+{"@type":"Question","name":"How do I get live data?","acceptedAnswer":{"@type":"Answer","text":"The terminal starts in demo mode. To unlock live data, add your own free API keys in Settings."}},
+{"@type":"Question","name":"Is PulseMarket financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. PulseMarket is an informational tool only and does not provide investment advice or recommendations."}}
+]}
+</script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>PulseMarket AI Terminal</h1>
-<p>Real-Time Day Trader Assistant</p>
-<div class="card">
-<p><b>Instant AI Catalyst Scoring (1-10)</b><br>AI summaries, Bullish / Bearish sentiment, and immediate impact scoring.</p>
-<p><b>TradingView Charts & Macro Calendar</b><br>Intraday price reactions, FOMC, CPI, NFP.</p>
-<p><b>High-Impact Alerts</b><br>Visual & audio alerts, plus Discord / Telegram on Score ≥ 7/10.</p>
-</div>
-<a class="btn" href="https://pulsemarket-ai-terminal.ai.studio/">Open the Terminal →</a>
-<p><small>Demo Mode. Informational tool only. Not financial advice. Use your own free API keys in Settings to unlock live data.</small></p>
+<div class="status"><div class="wrap">
+  <span><b>PULSEMARKET</b> // AI TERMINAL</span>
+  <span>MODE: <span class="on">DEMO</span></span>
+  <span>SCORE: 1-10</span>
+  <span>ALERT &ge; 7</span>
+  <span class="sp" id="clock">UTC</span>
+</div></div>
+
+<div class="fbar"><div class="wrap">
+  <a class="brand" href="./" aria-label="PulseMarket home">Pulse<span>Market</span></a>
+  <a class="k" href="#top"><em>F1</em>FEED</a>
+  <a class="k" href="#features"><em>F2</em>FEATURES</a>
+  <a class="k" href="#how"><em>F3</em>HOW IT WORKS</a>
+  <a class="k" href="#faq"><em>F4</em>FAQ</a>
+  <a class="go" href="https://pulsemarket-ai-terminal.ai.studio/">OPEN TERMINAL &rarr;</a>
+</div></div>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="l">
+        <p class="tag">Real-time day trader assistant</p>
+        <h1>AI catalyst scoring for <em>day traders.</em></h1>
+        <p class="lead">PulseMarket scans breaking news across your watchlist, summarizes it with AI and scores its impact from 1 to 10, so you see what matters first.</p>
+        <a class="btn" href="https://pulsemarket-ai-terminal.ai.studio/">Open the Terminal &rarr;</a>
+        <a class="btn alt" href="#features">See the features</a>
+        <p class="hint">// Starts in demo mode. Add your own free API keys in Settings to unlock live data.</p>
+      </div>
+      <div class="r">
+        <div class="term" role="img" aria-label="Illustration of the PulseMarket terminal feed showing three scored headlines">
+          <div class="th"><b>NEWS FEED</b> / WATCHLIST<span class="ill">ILLUSTRATION</span></div>
+          <div class="row"><span class="sc hi">8</span><div><b>Chipmaker raises quarterly guidance</b><small>High impact</small></div><span class="sent hi">BULLISH</span></div>
+          <div class="row"><span class="sc mid">5</span><div><b>Analyst reiterates rating on retailer</b><small>Medium impact</small></div><span class="sent mid">NEUTRAL</span></div>
+          <div class="row"><span class="sc lo">3</span><div><b>Oil inventories rise more than expected</b><small>Low impact</small></div><span class="sent lo">BEARISH</span></div>
+          <div class="tf"><b>&gt;</b> Alert sent to Discord / Telegram when score &ge; 7. Illustrative example, not real market data.</div>
+        </div>
+      </div>
+    </div>
+    <svg class="pulse" viewBox="0 0 1000 110" preserveAspectRatio="none" role="img" aria-label="Animated market pulse line">
+      <path class="base" d="M0 55H1000"/>
+      <path class="live" d="M0 55H180L205 55 225 18 255 92 285 36 305 55H430L455 55 478 12 512 98 545 32 565 55H690L715 55 738 26 765 82 790 44 810 55H1000"/>
+    </svg>
+
+    <section id="features">
+      <div class="sh"><span>[02]</span><h2>Built for day traders</h2></div>
+      <div class="grid">
+        <div class="cell"><small>01 / SCORING</small><h3>Instant AI catalyst scoring</h3><p>Every headline gets an AI summary, a bullish or bearish sentiment label and an immediate impact score from 1 to 10.</p></div>
+        <div class="cell"><small>02 / CHARTS</small><h3>TradingView charts and macro calendar</h3><p>Follow intraday price reactions on TradingView charts, next to major macro events such as FOMC, CPI and NFP.</p></div>
+        <div class="cell"><small>03 / ALERTS</small><h3>High-impact alerts</h3><p>Get visual and audio alerts in the terminal. When a score reaches 7/10 or more, alerts can also go to Discord or Telegram.</p></div>
+        <div class="cell"><small>04 / WATCHLIST</small><h3>Your watchlist, your keys</h3><p>Track the symbols you trade and use your own free API keys to switch from demo mode to live data.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="sh"><span>[03]</span><h2>How it works</h2></div>
+      <ol class="steps">
+        <li>Open the terminal in your browser. No installation needed.</li>
+        <li>Explore it in demo mode, then add your own free API keys in Settings for live data.</li>
+        <li>Build your watchlist and let the AI scan and score breaking news.</li>
+        <li>Act on high scores: watch the chart reaction and receive alerts at 7/10 or more.</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <div class="sh"><span>[04]</span><h2>Frequently asked questions</h2></div>
+      <details><summary>What is PulseMarket AI Terminal?</summary><p>A web-based assistant for day traders. It scans breaking news across your watchlist, summarizes it with AI, labels the sentiment as bullish or bearish and scores the impact from 1 to 10.</p></details>
+      <details><summary>How do the alerts work?</summary><p>High-impact news triggers visual and audio alerts in the terminal. When a score reaches 7 out of 10 or more, alerts can also be sent to Discord or Telegram.</p></details>
+      <details><summary>Which events does the macro calendar cover?</summary><p>Major macro events such as FOMC, CPI and NFP, shown next to intraday TradingView charts so you can follow the price reaction.</p></details>
+      <details><summary>How do I get live data?</summary><p>The terminal starts in demo mode. To unlock live data, add your own free API keys in Settings.</p></details>
+      <details><summary>Is PulseMarket financial advice?</summary><p>No. PulseMarket is an informational tool only and does not provide investment advice or recommendations.</p></details>
+    </section>
+
+    <section style="border-bottom:0">
+      <div class="sh"><span>[05]</span><h2>Important information</h2></div>
+      <p class="notice"><b>DISCLAIMER //</b> PulseMarket is provided for information purposes only. It does not constitute investment advice, a personal recommendation or an offer to buy or sell financial instruments. Trading involves risk and you can lose some or all of your capital. AI-generated summaries and scores may contain errors: always verify before you act.</p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p><a href="https://pulsemarket-ai-terminal.ai.studio/">Open the Terminal</a><a href="#faq">FAQ</a></p>
+  <p>&copy; 2026 PulseMarket AI Terminal. Informational tool only. Not financial advice.</p>
+</div></footer>
+<script>
+(function(){var c=document.getElementById("clock");if(!c)return;
+function t(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
+c.textContent="UTC "+p(d.getUTCHours())+":"+p(d.getUTCMinutes())+":"+p(d.getUTCSeconds())}
+t();setInterval(t,1000)})();
+</script>
 </body>
 </html>
